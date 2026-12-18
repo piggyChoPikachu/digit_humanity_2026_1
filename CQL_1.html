@@ -1,0 +1,119 @@
+
+
+<← — [tag="V.*"] [tag!="IN"]{0,2} [tag="N.*"] within ((<s> []{2,7} </s>) !containing[word=",|;"])
+<← — [tag="V.*"] [tag!="IN"]{0,2} [tag="N.*"] within ((<s> []{2,7} </s>) !containing[word=",|;"])
+
+
+
+
+ [longtag=".*\.g"]within ((<s> []{2,7} </s>) !containing[word=",|;"])
+ 
+ 
+ 
+ 
+ [longtag=".*\.g"]within ((<s> []{2,7} </s>) !containing[word=",|;"])  
+ 
+ 
+ 
+ 
+ 
+<!-- decline GEN attribute, Tag=G -->
+[tag="G.*"]within ((<s> []{2,7} </s>) !containing[word=",|;"])   
+
+
+
+
+<!-- VO+OV  (GEN)     4445-->
+
+
+([tag="V.*"][] {0,2} [longtag=".*\.g"] | [longtag=".*\.g"][]{0,2} [tag="V.*"] ) within ((<s> []{2,7} </s>) !containing [word=",|;"] !containing [tag="V.*"][]{0,7}[tag="V.*"])
+
+
+<!-- GEN+V  1240 -->
+
+([longtag=".*\.g"][]{0,2} [tag="V.*"] ) within ((<s> []{2,7} </s>) !containing [word=",|;"] !containing [tag="V.*"][]{0,7}[tag="V.*"])
+
+
+<!-- V+GEN   3205 -->
+([tag="V.*"][] {0,2} [longtag=".*\.g"] | [longtag=".*\.g"][]{0,2} [tag="V.*"] ) within ((<s> []{2,7} </s>) !containing [word=",|;"] !containing [tag="V.*"][]{0,7}[tag="V.*"])
+
+<!-- V+GEN(Object), sg & pl. exclude adjective, comparative adjective and superative adjective, carnial number and ordianal number.    -->
+
+(
+  [tag="V.*"] []{0,2} [longtag="(S|H|P)\.sg\.g"]
+  |
+  [longtag="(S|H|P)\.sg\.g"] []{0,2} [tag="V.*"]
+)
+within ((<s> []{2,7} </s>) !containing [word=",|;"] !containing [tag="V.*"] []{0,7} [tag="V.*"])
+
+
+
+
+(
+  [tag="V.*"] []{0,2} [longtag="(S|H|P)\.sg\.g"]
+  |
+  [longtag="(S|H|P)\.pl\.g"] []{0,2} [tag="V.*"]
+)
+within ((<s> []{2,7} </s>) !containing [word=",|;"] !containing [tag="V.*"] []{0,7} [tag="V.*"])
+
+
+
+
+
+
+
+
+([tag="V.*"][] {0,2} [longtag=".*\.g"] | [longtag=".*\.g"][]{0,2} [tag="V.*"] ) within ((<s> []{2,7} </s>) !containing [word=",|;"] !containing [tag="V.*"][]{0,7}[tag="V.*"])
+
+
+
+
+<!-- lemma express time, duration & distance.----adjunct, ---> 1. distance, time duration.    +verb . or verb + adjunct -->
+
+lemma="aeg|sekund|minut|tund|päev|nädal|kuu|aasta|hommik|õhtu|öö|paus|vahetus|vahemaa|meeter|kilomeeter|tee|kodu|kesklinn|bussipeatus"
+
+
+([lemma="aeg|sekund|minut|tund|päev|nädal|kuu|aasta|hommik|õhtu|öö|paus|vahetus|vahemaa|meeter|kilomeeter|tee|kodu|kesklinn|bussipeatus" & longtag=".*\.g" ][]{0,2} [tag="V.*"]|[tag="V.*"][]{0,2}[lemma="aeg|sekund|minut|tund|päev|nädal|kuu|aasta|hommik|õhtu|öö|paus|vahetus|vahemaa|meeter|kilomeeter|tee|kodu|kesklinn|bussipeatus" & longtag=".*\.g" ]) within ((<s> []{2,7} </s>) !containing [word=",|;"] !containing [tag="V.*"][]{0,7}[tag="V.*"])
+
+72 Hits.
+
+
+
+
+
+
+
+
+<!-- GEN as adjunct + non-finite verbs -->
+
+
+
+
+(
+  [longtag="(S|H|P)\.(sg|pl)\.g"][tag="V.*" & longtag="V\.(des|mata)"][]{0,2}[tag="V.*"]
+  |
+  [tag="V.*"][]{0,2}[longtag="(S|H|P)\.(sg|pl)\.g"][tag="V.*" & longtag="V\.(des|mata)"]
+)
+within ((<s> []{2,10} </s>) !containing [word=";|,"] !containing [tag="V.*"] []{0,10} [tag="V.*"] []{0,10} [tag="V.*"])
+
+
+
+
+(
+  [longtag="(S|H|P)\.(sg|pl)\.g"][tag="V.*" & longtag="V\.(des|mata)"][]{0}[tag="V.*"]
+  |
+  [tag="V.*"][]{0}[longtag="(S|H|P)\.(sg|pl)\.g"][tag="V.*" & longtag="V\.(des|mata)"]
+)
+within ((<s> []{2,7} </s>) !containing [word=";|,"] !containing [tag="V.*"] []{0,7} [tag="V.*"] []{0,7} [tag="V.*"])
+
+
+
+
+
+
+
+GEN + non-finite verb
+
+
+
+
