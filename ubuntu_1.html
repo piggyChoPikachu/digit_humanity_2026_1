@@ -1,0 +1,41 @@
+
+<!-- frequency of verbs in frequence list -->
+awk -F',' '$4~/^"V"\r?$/' "$f"|head -n 10
+
+<!-- frequency of transitive verbs in frequence list -->
+
+awk -v FPAT='[^,]*|"[^"]*"' 'NR == 1 || ($4~/^"V"\r?$/ && $2 !~ /=/ && $1 ~ /(t?ta|sta|nda|lda|tse|tle)"$/) {print $0}' "$f" > transitive_verbs.csv
+
+
+
+
+<!-- among top19 of the transitive verb.csv file, —15 of the 19 are transitive verbs, while only 4 are intransitive (mõtle, tööta, helista, vasta). -->
+
+<div>
+<!-- gerne fiction -->
+
+
+	([tag="V.*"][] {0,2} [longtag=".*\.g"] | [longtag=".*\.g"][]{0,2} [tag="V.*"] ) within ((<s> []{2,7} </s>) !containing [word=",|;"] !containing [tag="V.*"][]{0,7}[tag="V.*"])
+
+
+
+	([tag="V.*" & lemma=".*(tta|sta|nda|lda|tse|tle|ta)ma"][]{0,2} [longtag=".*\.g"] | [longtag=".*\.g"][]{0,2} [tag="V.*" & lemma=".*(tta|sta|nda|lda|tse|tle|ta)ma"]) within ((<s> []{2,7} </s>) !containing [word=",|;"] !containing [tag="V.*"][]{0,7}[tag="V.*"])
+	<!-- 722 hits -->
+
+
+
+	([tag="V.*" & lemma=".*(tta|sta|nda|lda|tse|tle|ta)ma"][]{0,2} [longtag=".*\.g"]) within ((<s> []{2,7} </s>) !containing [word=",|;"] !containing [tag="V.*"][]{0,7}[tag="V.*"])
+<!-- 551 hits -->
+
+
+	([longtag=".*\.g"][]{0,2} [tag="V.*" & lemma=".*(tta|sta|nda|lda|tse|tle|ta)ma"]) within ((<s> []{2,7} </s>) !containing [word=",|;"] !containing [tag="V.*"][]{0,7}[tag="V.*"])
+<!-- 171 hits -->
+
+
+
+<!-- &  syn_rel="obj" -->
+	([longtag=".*\.g" &  syn_rel="obj"][]{0,2} [tag="V.*" & lemma=".*(tta|sta|nda|lda|tse|tle|ta)ma"]) within ((<s> []{2,7} </s>) !containing [word=",|;"] !containing [tag="V.*"][]{0,7}[tag="V.*"])
+
+
+
+</div>
